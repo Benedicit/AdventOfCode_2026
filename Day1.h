@@ -37,6 +37,7 @@ public:
 		int result_part1 = 1;
 		int result_part2 = 1;
 		std::vector<std::pair<int, int>> temp_vector;
+		const auto start_time = std::chrono::high_resolution_clock::now();
 		for (auto i : count_lines) {
 			temp_vector.emplace_back(i);
 		}
@@ -54,11 +55,13 @@ public:
 			std::println(std::cout, "id {} appeared {} times", temp_vector[i].first, temp_vector[i].second);
 
 		}
+		const auto end_time = std::chrono::high_resolution_clock::now();
 		std::println(std::cout, "Solution for part 1:");
 		std::println(std::cout, "{}", result_part1);
 		std::println(std::cout, "Solution for part 2:");
 		std::println(std::cout, "{}", result_part2);
 
+		std::println(std::cout, "Runtime: {}us", (std::chrono::duration_cast<std::chrono::microseconds>((end_time - start_time))).count());
 	}
 
 };

@@ -19,6 +19,7 @@ public:
 		int32_t current_idx = 0;
 		while (std::getline(input, line)) {
 		}
+		const auto start_time = std::chrono::high_resolution_clock::now();
 		for (auto instr: line) {
 			int32_t instr_pos{};
 			switch (instr) {
@@ -38,7 +39,9 @@ public:
 			current_idx = result_part1;
 
 		}
-		std::println(std::cout, "Part 1: {}", result_part1);
+		const auto end_time = std::chrono::high_resolution_clock::now();
+
+		std::println(std::cout, "Part 1: {}, Runtime: {}us", result_part1, (std::chrono::duration_cast<std::chrono::microseconds>((end_time - start_time))).count());
 
 	}
 
@@ -52,6 +55,7 @@ public:
 		int32_t current_idx = 0;
 		while (std::getline(input, line)) {
 		}
+		const auto start_time = std::chrono::high_resolution_clock::now();
 		std::array counter {
 			0,0,0,0,0,0
 		};
@@ -89,8 +93,9 @@ public:
 			}
 
 		}
+		const auto end_time = std::chrono::high_resolution_clock::now();
 
-		std::println(std::cout, "Part 2: {}", result_part2);
+		std::println(std::cout, "Part 2: {}, Runtime: {}us", result_part2, (std::chrono::duration_cast<std::chrono::microseconds>((end_time - start_time))).count());
 
 	}
 };

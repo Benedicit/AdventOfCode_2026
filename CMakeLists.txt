@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 4.0)
 project(AdventOfCode_2026)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -9,4 +9,9 @@ add_executable(AdventOfCode_2026
         Day1.h
         main.cpp
         Day2.h
+)
+
+target_compile_options(
+        AdventOfCode_2026 PRIVATE
+        -O3
 )

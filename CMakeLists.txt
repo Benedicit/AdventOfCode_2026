@@ -8,4 +8,5 @@ include_directories(.)
 add_executable(AdventOfCode_2026
         Day1.h
         main.cpp
+        Day2.h
 )

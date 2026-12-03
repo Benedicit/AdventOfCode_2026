@@ -9,6 +9,7 @@ add_executable(AdventOfCode_2026
         Day1.h
         main.cpp
         Day2.h
+        Day3.h
 )
 
 target_compile_options(

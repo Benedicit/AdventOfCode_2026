@@ -1,11 +1,12 @@
 
 #include "Day1.h"
 #include "Day2.h"
+#include "Day3.h"
 
 int main(int argc, char *argv[])
 {
 
-	Day2::part1();
-	Day2::part2();
+	Day3::part1();
+	Day3::part2();
 	return 0;
 }

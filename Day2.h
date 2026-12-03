@@ -78,7 +78,7 @@ public:
 		// You could build a string and give that to part 1, but this is much faster as the order is completely static
 		for (const auto i : order) {
 			if (counter[i] != 0) {
-				int32_t rel_pos = current_idx % 6;
+				const int32_t rel_pos = current_idx % 6;
 				// Move first to new position
 				if (i <= rel_pos) {
 					result_part2 += i + 6 - rel_pos;

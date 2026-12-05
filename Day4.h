@@ -1,3 +1,7 @@
+
+
+#pragma once
+
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -6,21 +10,18 @@
 #include <numeric>
 #include <queue>
 #include <ranges>
-#include <boost/regex.hpp>
 #include <regex>
 #include <set>
 #include <vector>
 
-#pragma once
-
 class Day4 {
 public:
 	// Brute force approach, depth first
-	static uint32_t build_pattern(const boost::regex& test_pattern, std::string line, std::string current_pattern, uint32_t idx, uint32_t cost, uint32_t &best_cost) {
+	static uint32_t build_pattern(const std::regex& test_pattern, std::string line, std::string current_pattern, uint32_t idx, uint32_t cost, uint32_t &best_cost) {
 		const std::set<char> possible_chars = {'r', 'g', 'b', 'o', 'y', 'v'};
 
 		auto const repeated_pattern = std::views::repeat(current_pattern, 10) | std::views::join | std::ranges::to<std::string>();
-		if (idx == line.size() || boost::regex_match(repeated_pattern, test_pattern, boost::match_default) || cost >= best_cost) {
+		if (idx == line.size() || std::regex_match(repeated_pattern, test_pattern) || cost >= best_cost) {
 			return cost;
 		}
 		if (line[idx] == '?') {
@@ -95,7 +96,7 @@ public:
 			/*
 			std::string p = "^" + l;
 			std::ranges::replace(p,'?','.');
-			boost::regex re{p + ".*"};
+			std::regex re{p + ".*"};
 			result += build_pattern(re, l, "", 0, 0, best_cost);
 			*/
 			result += find_smallest_pattern(l);

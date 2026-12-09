@@ -21,6 +21,7 @@ add_executable(AdventOfCode_2026
 target_compile_options(
         AdventOfCode_2026 PRIVATE
         -O0
+        -g
 )
 
 if (MINGW)

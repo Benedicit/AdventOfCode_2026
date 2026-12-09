@@ -20,5 +20,9 @@ add_executable(AdventOfCode_2026
 
 target_compile_options(
         AdventOfCode_2026 PRIVATE
-        -O3
+        -O0
 )
+
+if (MINGW)
+    target_link_libraries(AdventOfCode_2026 PRIVATE stdc++exp)
+endif ()

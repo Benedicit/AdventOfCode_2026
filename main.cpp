@@ -7,11 +7,12 @@
 #include "Day6.h"
 #include "Day7.h"
 #include "Day8.h"
+#include "Day9.h"
 
 int main(int argc, char *argv[])
 {
 
-	Day8::part1();
-	Day8::part2();
+	Day9::part1();
+	Day9::part2();
 	return 0;
 }

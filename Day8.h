@@ -48,12 +48,13 @@ class Day8 {
 		uint32_t length{};
 		std::from_chars(length_str.data(), length_str.data() + length_str.size(), length);
 
+		const auto start_time = std::chrono::high_resolution_clock::now();
 		uint32_t n{};
 		constexpr uint64_t real_start_offset      = 1e14;
-		// The length of the string is following the gaussian sum formula + init seed length
-		// So we only need to build the seed till we reach the N at which the 1e14 final is reached
-		// Meaning we can rearrange the formula 1e14 = n(n+1)/2 to n = floor(1+sqrt(1+2*1e14))
-		const uint64_t n_final      = std::floor(std::sqrt(2 * real_start_offset + 1) + 1);
+		// The length of the string is following the gaussian sum formula + init seed length.
+		// So we only need to build the seed till we reach the N at which the 1e14 final is reached.
+		// Meaning we can rearrange the formula 1e14 = n(n+1)/2 to n = floor(0.5+sqrt(1+2*1e14))
+		const uint64_t n_final      = std::floor(std::sqrt(2 * real_start_offset + 1) + 0.5);
 		const uint64_t seed_length_final        = (n_final * (n_final + 1)) / 2 + init_length;
 		const uint64_t seed_length_semi_final = ((n_final-1) * (n_final)) / 2 + init_length;
 		const uint64_t offset          = real_start_offset - seed_length_semi_final + start;
@@ -70,12 +71,16 @@ class Day8 {
 		auto final_string = append_str.substr(offset - 1, length);
 
 		std::string password = seed.substr(start - 1, length);
+		const auto end_time = std::chrono::high_resolution_clock::now();
+
 		std::println(std::cout, "Password Part 1: {}", password);
 		std::println(std::cout, "Final N: {}", n_final);
 		std::println(std::cout, "Seed length N: {}", seed.length());
 		std::println(std::cout, "Length end N-1: {}", seed_length_semi_final);
 		std::println(std::cout, "Summ end: {}", seed_length_final);
 		std::println(std::cout, "Password Part 2: {}", final_string);
+		std::println(std::cout, "Runtime: {}us",
+					 (std::chrono::duration_cast<std::chrono::microseconds>((end_time - start_time))).count());
 	}
 
 };

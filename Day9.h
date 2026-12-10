@@ -8,27 +8,9 @@
 #include <unordered_map>
 #include <vector>
 #include <cstdio>
+#include "common.h"
 
 
-enum connection {
-	EXISTING,
-	UNDEFINED,
-	BLOCKED,
-};
-
-
-enum direction {
-	LEFT,
-	RIGHT,
-	UP,
-	DOWN,
-};
-constexpr std::array all_dirs {
-	LEFT,
-	RIGHT,
-	UP,
-	DOWN,
-};
 
 class Day9 {
 public:
